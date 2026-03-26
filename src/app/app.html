@@ -1,20 +1,65 @@
-
-<div class="login-wrapper">
-  <div class="login-card">
+<div class="wrapper">
+ 
+  <div class="card" *ngIf="!showSignup">
     <div class="hotel-header text-center">
       <h1>Beron's Hotel</h1>
-      <p>Hotel Management System</p>
+      <p>Hotel Management System - Login</p>
     </div>
+
     <form (ngSubmit)="login()" #loginForm="ngForm">
       <div class="mb-3">
-        <label for="username" class="form-label">Username</label>
-        <input type="text" id="username" class="form-control" required [(ngModel)]="username" name="username" placeholder="Enter username">
+        <label for="loginEmail" class="form-label">Email (Username)</label>
+        <input type="email" id="loginEmail" class="form-control" required [(ngModel)]="loginEmail" name="loginEmail" placeholder="Enter email">
       </div>
+
+      <div class="mb-3">
+        <label for="loginPassword" class="form-label">Password</label>
+        <input type="password" id="loginPassword" class="form-control" required [(ngModel)]="loginPassword" name="loginPassword" placeholder="Enter password">
+      </div>
+
+      <button type="submit" class="btn btn-primary w-100">Login</button>
+    </form>
+
+    <p class="text-center mt-3">
+      Don't have an account? 
+      <a href="#" (click)="toggleForms()">Sign Up</a>
+    </p>
+  </div>
+
+
+  <div class="card" *ngIf="showSignup">
+    <div class="hotel-header text-center">
+      <h1>Beron's Hotel</h1>
+      <p>User Sign Up</p>
+    </div>
+
+    <form (ngSubmit)="signup()" #signupForm="ngForm">
+      <div class="mb-3">
+        <label for="name" class="form-label">Full Name</label>
+        <input type="text" id="name" class="form-control" required [(ngModel)]="name" name="name" placeholder="Enter full name">
+      </div>
+
+      <div class="mb-3">
+        <label for="email" class="form-label">Email (Username)</label>
+        <input type="email" id="email" class="form-control" required [(ngModel)]="email" name="email" placeholder="Enter email">
+      </div>
+
       <div class="mb-3">
         <label for="password" class="form-label">Password</label>
         <input type="password" id="password" class="form-control" required [(ngModel)]="password" name="password" placeholder="Enter password">
       </div>
-      <button type="submit" class="btn btn-primary w-100">Login</button>
+
+      <div class="mb-3">
+        <label for="confirmPassword" class="form-label">Confirm Password</label>
+        <input type="password" id="confirmPassword" class="form-control" required [(ngModel)]="confirmPassword" name="confirmPassword" placeholder="Re-enter password">
+      </div>
+
+      <button type="submit" class="btn btn-primary w-100">Sign Up</button>
     </form>
+
+    <p class="text-center mt-3">
+      Already have an account? 
+      <a href="#" (click)="toggleForms()">Login</a>
+    </p>
   </div>
 </div>
