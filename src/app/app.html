@@ -1,14 +1,7 @@
 <div class="wrapper">
 
-
-  <div class="card" *ngIf="loggedIn">
-    <h2>Welcome {{ loggedInUser }}!</h2>
-    <p *ngIf="isAdmin">This is the Admin Dashboard.</p>
-    <p *ngIf="!isAdmin">This is the User Dashboard.</p>
-    <button class="btn btn-primary mt-3" (click)="logout()">Logout</button>
-  </div>
-
-  <div class="card" *ngIf="!loggedIn && !showSignup">
+  <!-- Login Form -->
+  <div class="card" *ngIf="!showSignup">
     <div class="hotel-header text-center">
       <h1>Beron's Hotel</h1>
       <p>Hotel Management System - Login</p>
@@ -30,12 +23,12 @@
 
     <p class="text-center mt-3">
       Don't have an account? 
-      <a (click)="toggleForms()">Sign Up</a>
+      <a href="#" (click)="toggleForms()">Sign Up</a>
     </p>
   </div>
 
-
-  <div class="card" *ngIf="!loggedIn && showSignup">
+  <!-- Signup Form -->
+  <div class="card" *ngIf="showSignup">
     <div class="hotel-header text-center">
       <h1>Beron's Hotel</h1>
       <p>User Sign Up</p>
@@ -67,8 +60,41 @@
 
     <p class="text-center mt-3">
       Already have an account? 
-      <a (click)="toggleForms()">Login</a>
+      <a href="#" (click)="toggleForms()">Login</a>
     </p>
+  </div>
+
+  <!-- Logout Button -->
+  <div class="text-center mt-3" *ngIf="loggedIn && loggedInUser">
+    <button class="btn btn-secondary" (click)="logout()">Logout</button>
+  </div>
+
+  <!-- Accounts Table -->
+  <div class="table-container mt-4" *ngIf="loggedIn && loggedInUser">
+    <h3 class="text-center">
+      {{ loggedInUser.role === 'admin' ? 'Admin Accounts' : 'User Accounts' }}
+    </h3>
+
+    <table class="table table-bordered table-striped w-75 mx-auto">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Role</th>
+        </tr>
+      </thead>
+      <tbody>
+        <ng-container *ngFor="let u of users; let i = index">
+          <tr *ngIf="u.role === loggedInUser.role">
+            <td>{{ i + 1 }}</td>
+            <td>{{ u.name }}</td>
+            <td>{{ u.email }}</td>
+            <td>{{ u.role }}</td>
+          </tr>
+        </ng-container>
+      </tbody>
+    </table>
   </div>
 
 </div>

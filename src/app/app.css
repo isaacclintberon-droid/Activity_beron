@@ -1,17 +1,18 @@
 :host {
   display: flex;
-  justify-content: center;
+  flex-direction: column;
+  justify-content: flex-start;
   align-items: center;
   height: 100vh;
   width: 100%;
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  background: linear-gradient(135deg, #1e3c72, #2a5298); 
+  background: linear-gradient(135deg, #1e3c72, #2a5298); /* blue gradient */
 }
 
 .wrapper {
   width: 100%;
   display: flex;
-  justify-content: center;
+  flex-direction: column;
   align-items: center;
 }
 
@@ -22,6 +23,7 @@
   width: 400px;
   box-shadow: 0 10px 25px rgba(0,0,0,0.4);
   text-align: center;
+  margin-top: 20px;
 }
 
 .hotel-header h1 {
@@ -46,8 +48,22 @@
   background-color: #16325c;
 }
 
+.btn-secondary {
+  background-color: #555;
+  color: #fff;
+  border: none;
+}
+
+.btn-secondary:hover {
+  background-color: #333;
+}
+
 a {
   cursor: pointer;
   color: #1e3c72;
   text-decoration: underline;
+}
+
+.table-container {
+  margin-top: 30px;
 }
