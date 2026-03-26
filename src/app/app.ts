@@ -1,12 +1,28 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+
+import { Component } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  standalone: true,
+  imports: [FormsModule, CommonModule],
   templateUrl: './app.html',
-  styleUrl: './app.css'
+  styleUrls: ['./app.css']
 })
 export class App {
-  protected readonly title = signal('activity_beron');
+  username = '';
+  password = '';
+
+  login() {
+    if (this.username === 'admin' && this.password === 'admin123') {
+      alert('Welcome Admin!');
+    } else if (this.username === 'user' && this.password === 'user123') {
+      alert('Welcome User!');
+    } else {
+      alert('Invalid username or password');
+    }
+    this.username = '';
+    this.password = '';
+  }
 }
