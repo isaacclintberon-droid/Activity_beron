@@ -1,23 +1,22 @@
 <div class="wrapper">
-
   <!-- Login Form -->
-  <div class="card" *ngIf="!showSignup">
+  <div class="card" *ngIf="!showSignup && !loggedInUser">
     <div class="hotel-header text-center">
       <h1>Beron's Hotel</h1>
       <p>Hotel Management System - Login</p>
     </div>
 
-    <form (ngSubmit)="login()" #loginForm="ngForm">
+    <form (ngSubmit)="login()">
       <div class="mb-3">
-        <label for="loginEmail" class="form-label">Email (Username)</label>
-        <input type="email" id="loginEmail" class="form-control" required [(ngModel)]="loginEmail" name="loginEmail" placeholder="Enter email">
+        <label>Email (Username)</label>
+        <input type="email" class="form-control" [(ngModel)]="loginEmail" name="loginEmail">
+        <small class="text-danger">{{ loginErrors.email }}</small>
       </div>
-
       <div class="mb-3">
-        <label for="loginPassword" class="form-label">Password</label>
-        <input type="password" id="loginPassword" class="form-control" required [(ngModel)]="loginPassword" name="loginPassword" placeholder="Enter password">
+        <label>Password</label>
+        <input type="password" class="form-control" [(ngModel)]="loginPassword" name="loginPassword">
+        <small class="text-danger">{{ loginErrors.password }}</small>
       </div>
-
       <button type="submit" class="btn btn-primary w-100">Login</button>
     </form>
 
@@ -28,33 +27,33 @@
   </div>
 
   <!-- Signup Form -->
-  <div class="card" *ngIf="showSignup">
+  <div class="card" *ngIf="showSignup && !loggedInUser">
     <div class="hotel-header text-center">
       <h1>Beron's Hotel</h1>
       <p>User Sign Up</p>
     </div>
 
-    <form (ngSubmit)="signup()" #signupForm="ngForm">
+    <form (ngSubmit)="signup()">
       <div class="mb-3">
-        <label for="name" class="form-label">Full Name</label>
-        <input type="text" id="name" class="form-control" required [(ngModel)]="name" name="name" placeholder="Enter full name">
+        <label>Full Name</label>
+        <input type="text" class="form-control" [(ngModel)]="name" name="name">
+        <small class="text-danger">{{ signupErrors.name }}</small>
       </div>
-
       <div class="mb-3">
-        <label for="email" class="form-label">Email (Username)</label>
-        <input type="email" id="email" class="form-control" required [(ngModel)]="email" name="email" placeholder="Enter email">
+        <label>Email (Username)</label>
+        <input type="email" class="form-control" [(ngModel)]="email" name="email">
+        <small class="text-danger">{{ signupErrors.email }}</small>
       </div>
-
       <div class="mb-3">
-        <label for="password" class="form-label">Password</label>
-        <input type="password" id="password" class="form-control" required [(ngModel)]="password" name="password" placeholder="Enter password">
+        <label>Password</label>
+        <input type="password" class="form-control" [(ngModel)]="password" name="password">
+        <small class="text-danger">{{ signupErrors.password }}</small>
       </div>
-
       <div class="mb-3">
-        <label for="confirmPassword" class="form-label">Confirm Password</label>
-        <input type="password" id="confirmPassword" class="form-control" required [(ngModel)]="confirmPassword" name="confirmPassword" placeholder="Re-enter password">
+        <label>Confirm Password</label>
+        <input type="password" class="form-control" [(ngModel)]="confirmPassword" name="confirmPassword">
+        <small class="text-danger">{{ signupErrors.confirmPassword }}</small>
       </div>
-
       <button type="submit" class="btn btn-primary w-100">Sign Up</button>
     </form>
 
@@ -64,37 +63,25 @@
     </p>
   </div>
 
-  <!-- Logout Button -->
-  <div class="text-center mt-3" *ngIf="loggedIn && loggedInUser">
-    <button class="btn btn-secondary" (click)="logout()">Logout</button>
-  </div>
-
-  <!-- Accounts Table -->
-  <div class="table-container mt-4" *ngIf="loggedIn && loggedInUser">
-    <h3 class="text-center">
-      {{ loggedInUser.role === 'admin' ? 'Admin Accounts' : 'User Accounts' }}
-    </h3>
-
-    <table class="table table-bordered table-striped w-75 mx-auto">
+  <!-- Logged In Table -->
+  <div *ngIf="loggedInUser">
+    <h3 class="text-center mt-4">{{ loggedInUser.role === 'admin' ? 'Admin Accounts' : 'User Accounts' }}</h3>
+    <button class="btn btn-secondary mb-3" (click)="logout()">Logout</button>
+    <table class="table table-bordered">
       <thead>
         <tr>
-          <th>#</th>
           <th>Name</th>
           <th>Email</th>
           <th>Role</th>
         </tr>
       </thead>
       <tbody>
-        <ng-container *ngFor="let u of users; let i = index">
-          <tr *ngIf="u.role === loggedInUser.role">
-            <td>{{ i + 1 }}</td>
-            <td>{{ u.name }}</td>
-            <td>{{ u.email }}</td>
-            <td>{{ u.role }}</td>
-          </tr>
-        </ng-container>
+        <tr *ngFor="let u of users" [hidden]="u.role !== loggedInUser.role">
+          <td>{{ u.name }}</td>
+          <td>{{ u.email }}</td>
+          <td>{{ u.role }}</td>
+        </tr>
       </tbody>
     </table>
   </div>
-
 </div>
