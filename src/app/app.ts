@@ -16,28 +16,35 @@ interface User {
   styleUrls: ['./app.css']
 })
 export class App {
+ 
   showSignup = false;
 
- 
+
   loginEmail = '';
   loginPassword = '';
 
- 
   name = '';
   email = '';
   password = '';
   confirmPassword = '';
 
-
   adminEmail = 'admin@hotel.com';
   adminPassword = 'admin123';
 
-
   users: User[] = [];
+
+ 
+  loggedIn = false;
+  loggedInUser = '';
+  isAdmin = false;
 
   toggleForms() {
     this.showSignup = !this.showSignup;
+    this.resetFields();
+  }
 
+
+  resetFields() {
     this.loginEmail = '';
     this.loginPassword = '';
     this.name = '';
@@ -46,22 +53,31 @@ export class App {
     this.confirmPassword = '';
   }
 
-  
   login() {
     if(this.loginEmail === this.adminEmail && this.loginPassword === this.adminPassword) {
-      alert('Welcome Admin!');
+      this.loggedIn = true;
+      this.isAdmin = true;
+      this.loggedInUser = 'Admin';
     } else {
       const foundUser = this.users.find(u => u.email === this.loginEmail && u.password === this.loginPassword);
       if(foundUser) {
-        alert(`User Logged In!\nName: ${foundUser.name}\nEmail: ${foundUser.email}`);
+        this.loggedIn = true;
+        this.isAdmin = false;
+        this.loggedInUser = foundUser.name;
       } else {
         alert('Login failed! Please register first or check your credentials.');
       }
     }
-
-    
     this.loginEmail = '';
     this.loginPassword = '';
+  }
+
+
+  logout() {
+    this.loggedIn = false;
+    this.loggedInUser = '';
+    this.isAdmin = false;
+    this.showSignup = false;
   }
 
 
@@ -83,17 +99,9 @@ export class App {
         return;
       }
 
-     
       this.users.push({name: this.name, email: this.email, password: this.password});
       alert(`User Registered Successfully!\nName: ${this.name}\nEmail: ${this.email}`);
-
-      
-      this.name = '';
-      this.email = '';
-      this.password = '';
-      this.confirmPassword = '';
-
-     
+      this.resetFields();
       this.showSignup = false;
     } else {
       alert('Please fill in all fields.');

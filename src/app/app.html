@@ -1,6 +1,14 @@
 <div class="wrapper">
- 
-  <div class="card" *ngIf="!showSignup">
+
+
+  <div class="card" *ngIf="loggedIn">
+    <h2>Welcome {{ loggedInUser }}!</h2>
+    <p *ngIf="isAdmin">This is the Admin Dashboard.</p>
+    <p *ngIf="!isAdmin">This is the User Dashboard.</p>
+    <button class="btn btn-primary mt-3" (click)="logout()">Logout</button>
+  </div>
+
+  <div class="card" *ngIf="!loggedIn && !showSignup">
     <div class="hotel-header text-center">
       <h1>Beron's Hotel</h1>
       <p>Hotel Management System - Login</p>
@@ -22,12 +30,12 @@
 
     <p class="text-center mt-3">
       Don't have an account? 
-      <a href="#" (click)="toggleForms()">Sign Up</a>
+      <a (click)="toggleForms()">Sign Up</a>
     </p>
   </div>
 
 
-  <div class="card" *ngIf="showSignup">
+  <div class="card" *ngIf="!loggedIn && showSignup">
     <div class="hotel-header text-center">
       <h1>Beron's Hotel</h1>
       <p>User Sign Up</p>
@@ -59,7 +67,8 @@
 
     <p class="text-center mt-3">
       Already have an account? 
-      <a href="#" (click)="toggleForms()">Login</a>
+      <a (click)="toggleForms()">Login</a>
     </p>
   </div>
+
 </div>
