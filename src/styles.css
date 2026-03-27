@@ -1,1 +1,15 @@
-/* You can add global styles to this file, and also import other style files */
+/* This goes in your GLOBAL styles.css file */
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  width: 100%;
+  overflow-x: hidden;
+}
+
+/* Ensure Angular's root element takes up the full space */
+app-root {
+  display: block;
+  margin: 0;
+  padding: 0;
+}

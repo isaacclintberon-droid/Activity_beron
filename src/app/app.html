@@ -1,33 +1,119 @@
+<div class="wrapper">
+  <div class="auth-card" *ngIf="!loggedInUser && !showSignup">
+    <div class="hotel-header">
+      <div class="hotel-icon">🏨</div>
+      <h1>Beron's Hotel</h1>
+      <p>Management System - Login</p>
+    </div>
 
-<nav style="background:#222; color:white; padding:15px; display:flex; justify-content:space-between;">
-  <h2>My Portfolio</h2>
-  <div>
-    <a href="#home" style="color:white; margin:10px;">Home</a>
-    <a href="#about" style="color:white; margin:10px;">About</a>
-    <a href="#projects" style="color:white; margin:10px;">Projects</a>
-    <a href="#contact" style="color:white; margin:10px;">Contact</a>
+    <form (ngSubmit)="login()" #loginForm="ngForm">
+      <div class="input-group">
+        <label>Email Address</label>
+        <input type="email" required [(ngModel)]="loginEmail" name="loginEmail" placeholder="e.g. admin@hotel.com">
+      </div>
+
+      <div class="input-group">
+        <label>Password</label>
+        <input type="password" required [(ngModel)]="loginPassword" name="loginPassword" placeholder="••••••••">
+      </div>
+
+      <button type="submit" class="btn-primary-auth">Login to Dashboard</button>
+    </form>
+
+    <p class="toggle-text">
+      Don't have an account? <a (click)="toggleForms()">Sign Up</a>
+    </p>
   </div>
-</nav>
 
-<section id="home" style="padding:80px; text-align:center; background:#007bff; color:white;">
-  <h1>Hello, I'm Isaac Clinth Beron 👋</h1>
-  <p>21 years old | Aspiring Web Developer</p>
-</section>
+  <div class="auth-card" *ngIf="!loggedInUser && showSignup">
+    <div class="hotel-header">
+      <div class="hotel-icon">🔑</div>
+      <h1>Create Account</h1>
+      <p>Join the management team</p>
+    </div>
 
+    <form (ngSubmit)="signup()" #signupForm="ngForm">
+      <div class="input-group">
+        <label>Full Name</label>
+        <input type="text" required [(ngModel)]="name" name="name" placeholder="John Doe">
+      </div>
 
-<section id="about" style="padding:60px; text-align:center;">
-  <h2>About Me</h2>
-  <p>
-    I am Isaac Clinth Beron, a 21-year-old aspiring web developer from 
-    Brgy. Combis, Dulag, Leyte. I am passionate about learning Angular, PHP, 
-    and building web systems like login forms and admin dashboards.
-  </p>
-  <p><strong>Gender:</strong> Male</p>
-</section>
+      <div class="input-group">
+        <label>Email Address</label>
+        <input type="email" required [(ngModel)]="email" name="email" placeholder="name@email.com">
+      </div>
 
+      <div class="input-group">
+        <label>Password</label>
+        <input type="password" required [(ngModel)]="password" name="password" placeholder="Create password">
+      </div>
 
-<section id="contact" style="padding:60px; text-align:center;">
-  <h2>Contact Me</h2>
-  <p>Location: Brgy. Combis, Dulag, Leyte</p>
-  
-</section>
+      <div class="input-group">
+        <label>Confirm Password</label>
+        <input type="password" required [(ngModel)]="confirmPassword" name="confirmPassword" placeholder="Repeat password">
+      </div>
+
+      <button type="submit" class="btn-primary-auth">Create Account</button>
+    </form>
+
+    <p class="toggle-text">
+      Already have an account? <a (click)="toggleForms()">Login here</a>
+    </p>
+  </div>
+
+  <div class="dashboard-container" *ngIf="loggedInUser">
+    
+    <div class="edit-card" *ngIf="isEditing">
+      <div class="edit-header">
+        <h2>Edit User: <span class="highlight">{{editEmail}}</span></h2>
+      </div>
+      <div class="edit-body">
+        <input type="text" [(ngModel)]="name" placeholder="Name">
+        <input type="email" [(ngModel)]="email" placeholder="Email">
+        <input type="password" [(ngModel)]="password" placeholder="Password">
+        <div class="edit-actions">
+          <button class="btn-save" (click)="updateUser()">Save</button>
+          <button class="btn-cancel" (click)="cancelEdit()">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="header-row">
+      <h2 class="welcome-text">Welcome, {{loggedInUser.name}}</h2>
+      <button class="btn-logout" (click)="logout()">Logout</button>
+    </div>
+
+    <div class="action-bar">
+      <input type="text" class="search-input" placeholder="Search users..." (input)="onSearch($event)">
+      <button class="btn-add" (click)="adminAddUser()">+ Add New User</button>
+    </div>
+
+   <div class="table-container" *ngIf="loggedInUser">
+  <table class="custom-table">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Role</th>
+        <th class="text-center">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let u of filteredUsers">
+        <td>{{u.name}}</td>
+        <td>{{u.email}}</td>
+        <td>
+          <span class="role-badge">{{u.role}}</span>
+        </td>
+        <td>
+          <div class="actions-cell">
+            <button class="btn-edit" (click)="startEdit(u)">Edit</button>
+            <button class="btn-delete" (click)="deleteUser(u.email)">Delete</button>
+          </div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+  </div>
+</div>
